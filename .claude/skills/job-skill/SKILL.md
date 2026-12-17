@@ -31,7 +31,7 @@ At the start of any `/job-skill` command, read `info.md` (and `cv.tex`/`cv-long.
 - **Salary expectations**: 50 LPA base
 - **Hard filter — only apply to roles where the company's stated/typical package for 5+ years of experience is 50+ LPA.** This is a qualifying filter, not just a ranking preference: when a job posting (or researched company-level comp data for that role/seniority) doesn't support 50+ LPA for 5+ YOE, exclude it from the results/application set rather than just scoring it lower. If comp data is genuinely unavailable for a listing, flag it as "comp unverified — confirm before applying" instead of silently assuming it passes.
 - **Industries to focus on or avoid**: none specified — no restriction
-- **Companies to prioritize**: Google, Salesforce, Apple, PayPal, Nvidia, ServiceNow, Airbnb, Atlassian, LinkedIn, Databricks, Confluent, GitLab, Slack, CrowdStrike, BrowserStack, Okta, Twilio, Uber, Cisco, Meta — weight search/ranking toward these when a match exists, but don't exclude other product companies that pass the comp filter above
+- **Companies to prioritize**: Google, Salesforce, Apple, PayPal, Nvidia, ServiceNow, Airbnb, Atlassian, LinkedIn, Databricks, Confluent, GitLab, Slack, CrowdStrike, BrowserStack, Okta, Twilio, Uber, Cisco, Meta, Canonical, Elastic, Remote (remote.com), Toggl — weight search/ranking toward these when a match exists, but don't exclude other product companies that pass the comp filter above
 - **Deal-breakers**: none
 - **Visa sponsorship needed**: Yes — when searching abroad roles, prioritize/flag listings with confirmed visa sponsorship
 
@@ -63,6 +63,10 @@ Web search results for a specific job posting often go stale (req filled/removed
 | Uber | https://www.uber.com/careers/ (also jobs.uber.com) |
 | Cisco | https://careers.cisco.com |
 | Meta | https://www.metacareers.com |
+| Canonical | https://canonical.com/careers (all-remote company — most roles are remote by default, including from India; uses its own custom ATS, not Greenhouse/Workday/Lever) |
+| Elastic | https://www.elastic.co/careers (Greenhouse-backed; also distributed/remote-first, so India-based roles are common) |
+| Remote (remote.com) | https://remote.com/careers (fully-remote HR/payroll-tech company; LinkedIn page: https://www.linkedin.com/company/remote.com/ — use the careers site above for actual listings/verification, not the LinkedIn company page) |
+| Toggl | https://toggl.com/jobs (fully-remote productivity/time-tracking company — Toggl Track, Toggl Plan, Toggl Hire; LinkedIn page: https://www.linkedin.com/company/toggl/ — use the careers site above for actual listings/verification, not the LinkedIn company page) |
 
 This list is current as of 2026-10-20 (ATS platforms change over time — if a link above 404s, that's itself useful signal the company migrated systems, not proof no roles exist).
 

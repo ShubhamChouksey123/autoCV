@@ -18,9 +18,9 @@ Status of job applications prepared via the `job-skill`. Each row links to the c
 | [DoorDash (Senior Backend)](./DoorDash-SeniorSWEBackend/) | Senior Software Engineer, Backend | 6849991 | [Link](https://job-boards.greenhouse.io/doordashindia/jobs/6849991) | Applied |
 | [DoorDash (Data Engineering)](./DoorDash-DataEngineering/) | Software Engineer, Data Engineering | 8200625 | [Link](https://job-boards.greenhouse.io/doordashindia/jobs/8200625) | Applied |
 | [Deliveroo](./Deliveroo-SeniorSoftwareEngineer/) | Senior Software Engineer | 8311914 | [Link](https://job-boards.greenhouse.io/deliveroo/jobs/8311914) | Applied |
-| [ServiceNow (AI Full-Stack)](./ServiceNow-SrSWEAIFullStack/) | Sr Software Engineer (AI Full-Stack Product Engineer) | JB0076474 | [Link](https://jobs.smartrecruiters.com/ServiceNow/744000158209450-sr-software-engineer) | Not applied — materials ready, no production RAG/LLM-app experience flagged in cover letter |
-| [ServiceNow (Full Stack)](./ServiceNow-SrSWEFullStack/) | Senior Software Engineer - Full Stack | JB0075822 | [Link](https://jobs.smartrecruiters.com/ServiceNow/744000157729739-senior-software-engineer-full-stack) | Not applied — materials ready, strong fit, minor 6+ YOE gap flagged |
-| [ServiceNow (JS/Frontend)](./ServiceNow-SrSWEJSFrontend/) | Sr Software Engineer (JS/Frontend-leaning) | JB0076336 | [Link](https://jobs.smartrecruiters.com/ServiceNow/744000157402489-sr-software-engineer) | Not applied — materials ready, weaker fit (JS/frontend not primary + 6+ YOE gap), flagged honestly |
+| [ServiceNow (AI Full-Stack)](./ServiceNow-SrSWEAIFullStack/) | Sr Software Engineer (AI Full-Stack Product Engineer) | JB0076474 | [Link](https://jobs.smartrecruiters.com/ServiceNow/744000158209450-sr-software-engineer) | Applied |
+| [ServiceNow (Full Stack)](./ServiceNow-SrSWEFullStack/) | Senior Software Engineer - Full Stack | JB0075822 | [Link](https://jobs.smartrecruiters.com/ServiceNow/744000157729739-senior-software-engineer-full-stack) | Applied |
+| [ServiceNow (JS/Frontend)](./ServiceNow-SrSWEJSFrontend/) | Sr Software Engineer (JS/Frontend-leaning) | JB0076336 | [Link](https://jobs.smartrecruiters.com/ServiceNow/744000157402489-sr-software-engineer) | Applied |
 
 **Status values:** Not applied → Applied → Acknowledged → Online Assessment → Interview → Offer → Rejected → Ghosted
 
