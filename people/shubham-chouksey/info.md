@@ -37,6 +37,21 @@ This matches the trimmed bullets in `cv.tex` (kept in sync — update both toget
 - Built a block-reader system syncing a database with blockchain at up to 100,000 transactions/sec, adding decentralized capability to traditional banking systems.
 - Automated ML-powered KYC on the Issuer Server, cutting manual work by 95%.
 
+## Extended achievements (not in `cv.tex` — no room on a 1-page resume, but real and verified; source for LinkedIn and interview prep)
+
+Pulled from `/Users/schouksey/Documents/personal-projects/behavioral-interview-prep` (read in full 2026-11-04). These are additional real stories/metrics beyond what's already in the Work Experience section above — use them for LinkedIn's Experience section (which has more room than the resume) and keep them in mind for interviews.
+
+- **"Review Roulette"** — unprompted, created a fortnightly peer-review session plus a shared PR-status sheet to fix an unowned code-review backlog; mean time-to-merge dropped from 5 days to 3-4 days.
+- **Public-key CDN cost optimization** — built a quantified cost model for serving ~100M requests/month of public keys (S3 direct: $48.58/mo, CloudFront: $83.64/mo, Cloudflare: $10.49/mo flat-rate) and chose Cloudflare — 4-5x cheaper than S3, ~8x cheaper than CloudFront, while also winning on performance and security (not a cost/quality trade-off).
+- **Hot-path sidecar architecture pivot** — drove a full architecture pivot (CDC-only pipeline → event-driven sidecar with Bulk API bootstrap) after a downstream team needed sub-10ms access the original design couldn't hit; formally defended the new design against real pushback in a design review and won.
+- **REST API Usage Guidelines documentation** — authored a 32-section internal doc, 1,511 views, revised 66 times; became the standard onboarding reference for other teams.
+- **More specific technical depth than the resume's generic phrasing**: EdDSA (Ed25519) key signing, a two-tier Fine-Grained Access Control (FGA) authorization model, the Guava `Striped<Lock>` concurrency pattern, and HikariCP connection-pool tuning.
+- **RCCA authorship** — has authored and driven resolution of multiple RCCAs (Root Cause Corrective Action) at New Relic, on top of the specific connection-pool-exhaustion incident already noted below.
+- **Team context**: on New Relic's IAM (Identity and Access Management) team directly — not just adjacent to identity/access work.
+- **Design-doc authorship**: has authored several CDDs (Change Design Documents), IDDs (Implementation Design Documents), and DACIs — the hot-path sidecar pivot above is one example of this, not a one-off.
+
+**Nuance to keep straight if asked directly in an interview** (not a contradiction with the resume, but a detail to get right): the connection-pool-exhaustion incident involved two root causes. Shubham's fix (credential-cache pre-warming + striped locking) addressed the query-spike mechanism; a teammate found a second, deeper structural bug (duplicate HikariCP pool initialization) three weeks later. Say "I diagnosed and fixed one mechanism; a teammate found the other" rather than implying full solo resolution.
+
 ## CV variants
 
 - `cv.tex` — primary resume, published by CI as the default (`make`).
@@ -59,11 +74,11 @@ Candidate keywords for the Skills section (and, where relevant, Work Experience 
 ### System design & architecture
 - [x] System Design — in "Some More Skills"
 - [x] Distributed Systems — in "Some More Skills"
-- [ ] Scalability
+- [x] Scalability — in Skills ("Some More Skills")
 - [x] High Availability — in "Some More Skills" and Work Experience bullet
 - [x] Low Latency — "low latency" in Work Experience bullet (Skills list still says "High Availability" only, not "Low Latency" itself)
 - [ ] Fault Tolerance
-- [ ] Concurrency / Multithreading
+- [x] Concurrency / Multithreading — Guava `Striped<Lock>` pattern; see "Extended achievements" above (not in `cv.tex`, 1-page constraint)
 - [x] Event-Driven Architecture — "event-driven secret propagation" in Work Experience bullet
 - [ ] Caching (Redis/Memcached)
 - [ ] Load Balancing
@@ -76,10 +91,10 @@ Candidate keywords for the Skills section (and, where relevant, Work Experience 
 - [x] Microservices
 
 ### Cloud & infrastructure
-- [x] AWS
+- [x] AWS — confirmed 2026-11-04, specific products used: AWS KMS, AWS Aurora PostgreSQL, AWS S3, AWS IAM
 - [x] GCP
 - [ ] Azure
-- [ ] Kubernetes
+- [x] Kubernetes — confirmed real hands-on experience 2026-11-04; in Skills ("Technologies \& Tools")
 - [x] Docker
 - [x] Terraform — in Skills ("Technologies \& Tools") and Work Experience bullet
 - [x] Infrastructure as Code (IaC) — "provisioned via Terraform" in Work Experience bullet
@@ -97,47 +112,52 @@ Candidate keywords for the Skills section (and, where relevant, Work Experience 
 
 ### Databases
 - [x] MySQL
-- [x] PostgreSQL — "PostgreSQL" appears in the Work Experience bullet, though the Skills row still says "Postgres"
+- [x] PostgreSQL — "PostgreSQL" appears in the Work Experience bullet, though the Skills row still says "Postgres"; confirmed 2026-11-04 specifically as AWS Aurora PostgreSQL
 - [x] MongoDB
 - [ ] Redis
 - [ ] DynamoDB
 - [ ] Elasticsearch
-- [ ] Database Indexing / Query Optimization
+- [x] Database Indexing / Query Optimization — confirmed real hands-on experience 2026-11-04
 
 ### Security
-- [ ] OAuth2 / OIDC
-- [ ] JWT
+- [x] OAuth2 / OIDC — confirmed real hands-on experience 2026-11-04 ("OAuth 2.0" in Skills); note this supersedes the "no OAuth2/OIDC experience" gap disclosed in the Rubrik cover letter, which was written before this was confirmed
+- [x] JWT — confirmed real hands-on experience 2026-11-04; in Skills ("Technologies \& Tools")
 - [x] Encryption (AES/RSA) — "three-layered encryption" in Work Experience bullet (AES/RSA not spelled out)
 - [x] Key Management (KMS) — "AWS KMS" in Work Experience bullet
-- [ ] IAM
+- [x] IAM — on the IAM team at New Relic directly (confirmed 2026-11-04); also backed by the two-tier Fine-Grained Access Control (FGA) authorization model in "Extended achievements" above, and by hands-on use of AWS IAM specifically (confirmed 2026-11-04)
 - [ ] Zero Trust
+- [x] Role-Based Access Control (RBAC) — confirmed real hands-on experience 2026-11-04; in Skills ("Some More Skills")
 
 ### Reliability & observability (SRE-flavored — strong fit given on-call/reliability content already in Work Experience)
 - [x] Site Reliability Engineering (SRE) — in "Some More Skills"
-- [x] SLA / SLO / SLI — "99.99\% SLA" in Work Experience bullet (SLO/SLI not separately mentioned)
-- [x] Observability — in Work Experience bullet
-- [ ] Monitoring & Alerting
-- [ ] Incident Management
-- [ ] Postmortems / Root Cause Analysis (RCA)
+- [x] SLA / SLO / SLI — confirmed real hands-on experience with all three (not just SLA) 2026-11-04; "99.99\% SLA" in Work Experience bullet
+- [x] Observability — confirmed 2026-11-04 as good hands-on depth across the full stack: Logging, Metrics, Events, and Traces; in Work Experience bullet
+- [x] Monitoring & Alerting — confirmed good hands-on depth 2026-11-04; in Skills ("Some More Skills")
+- [x] Incident Management — in Skills ("Some More Skills")
+- [x] Logging — confirmed real hands-on experience 2026-11-04
+- [x] Metrics — confirmed real hands-on experience 2026-11-04
+- [x] Distributed Tracing / Traces — confirmed real hands-on experience 2026-11-04
+- [x] Events (telemetry) — confirmed real hands-on experience 2026-11-04
+- [x] Postmortems / Root Cause Analysis (RCA) — confirmed 2026-11-04: has authored and resolved multiple RCCAs (Root Cause Corrective Action) at New Relic
 - [x] CI/CD
 
 ### Testing & quality
 - [x] JUnit
 - [x] Unit Testing
-- [ ] Integration Testing
-- [ ] Test-Driven Development (TDD)
-- [ ] Mocking (Mockito)
+- [x] Integration Testing — confirmed 2026-11-04: current work at New Relic is increasing integration test coverage
+- [x] Test-Driven Development (TDD) — confirmed real hands-on experience 2026-11-04; in Skills ("Some More Skills")
+- [x] Mocking (Mockito) — confirmed 2026-11-04: writes JUnit tests with Mockito
 - [ ] Static Analysis
 
 ### Practices & collaboration
 - [x] Agile / Scrum — "agile/scrum" in Cognam Work Experience bullet
-- [ ] Technical Design Docs / RFCs
+- [x] Technical Design Docs / RFCs — confirmed 2026-11-04: has authored several CDDs (Change Design Documents), IDDs (Implementation Design Documents), and DACIs at New Relic
 - [x] Code Review — literal phrase in Work Experience bullet ("Performed 200+ code reviews...")
 - [x] Mentorship — "mentoring engineers" in Work Experience bullet
 - [x] AI-Assisted Development / AI Tools — in Skills ("Some More Skills") and Work Experience bullet
 - [x] Claude Code — "with Claude Code" in the new multi-agent SDD Work Experience bullet
 - [x] Spec-Driven Development (SDD) / Multi-Agent Workflows — same bullet
-- [ ] Cross-functional Collaboration
+- [x] Cross-functional Collaboration — confirmed real hands-on experience 2026-11-04; also backed by the hot-path sidecar pivot (defended design against the Ingest team) and the REST API Usage Guidelines doc adopted by other teams, both in "Extended achievements" above
 
 ### Keyword form variants (deliberate — same concept, different surface form, to hedge against exact-match ATS parsers)
 - [x] "API" (singular) — "an internal REST API and a customer-facing GraphQL API" in Work Experience; "API Design" in Skills

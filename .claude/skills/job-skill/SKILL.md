@@ -63,10 +63,10 @@ Web search results for a specific job posting often go stale (req filled/removed
 | Uber | https://www.uber.com/careers/ (also jobs.uber.com) |
 | Cisco | https://careers.cisco.com |
 | Meta | https://www.metacareers.com |
-| Canonical | https://canonical.com/careers (all-remote company — most roles are remote by default, including from India; uses its own custom ATS, not Greenhouse/Workday/Lever) |
-| Elastic | https://www.elastic.co/careers (Greenhouse-backed; also distributed/remote-first, so India-based roles are common) |
-| Remote (remote.com) | https://remote.com/careers (fully-remote HR/payroll-tech company; LinkedIn page: https://www.linkedin.com/company/remote.com/ — use the careers site above for actual listings/verification, not the LinkedIn company page) |
-| Toggl | https://toggl.com/jobs (fully-remote productivity/time-tracking company — Toggl Track, Toggl Plan, Toggl Hire; LinkedIn page: https://www.linkedin.com/company/toggl/ — use the careers site above for actual listings/verification, not the LinkedIn company page) |
+| Canonical | https://canonical.com/careers — runs evergreen reqs with no posting date shown anywhere on the site; treat the missing date as "unverifiable, not stale" rather than excluding on freshness. Real backend req found 2026-12-20 (`careers/3142044`, Senior Software Engineer, Backend) but its JD requires "proven technical excellence in Python development" as the core language — a real stack mismatch against Shubham's Java-first profile, flag rather than silently include/exclude. |
+| Elastic | Don't scrape `elastic.co/careers`/`jobs.elastic.co` directly — it's a client-side SPA that returns empty on a plain or JS-rendered fetch. Use the Greenhouse API instead: `https://boards-api.greenhouse.io/v1/boards/elastic/jobs` (323 jobs as of 2026-12-20). Confirmed via this API: zero backend/SWE roles eligible from India — India listings are sales/consulting/solutions-architect only; engineering reqs are EU/US location-locked. |
+| Remote (remote.com) | https://remote.com/careers (fully-remote HR/payroll-tech company). Its ATS is still unidentified — `elastic`/`remote`/`remotecom` Greenhouse slug guesses didn't hit the real board (as of 2026-12-20). Treat as unverifiable until the real ATS endpoint is found, not as "no roles." LinkedIn page for reference only: https://www.linkedin.com/company/remote.com/ |
+| Toggl | Don't scrape `toggl.com/jobs` directly. Use the Workable API instead: `https://apply.workable.com/api/v1/widget/accounts/toggl`. Confirmed via this API as of 2026-12-20: `"jobs":[]` — zero open roles company-wide. LinkedIn page for reference only: https://www.linkedin.com/company/toggl/ |
 
 This list is current as of 2026-10-20 (ATS platforms change over time — if a link above 404s, that's itself useful signal the company migrated systems, not proof no roles exist).
 
