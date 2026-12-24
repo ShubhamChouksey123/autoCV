@@ -27,11 +27,12 @@ At the start of any `/job-skill` command, read `info.md` (and `cv.tex`/`cv-long.
 - **Target role types**: Backend Engineer, Senior Software Engineer, Software Engineer, Software Developer, Full Stack, Member of Technical Staff (MTS), Senior Member of Technical Staff (SMTS)
 - **Target location**: Remote-First / Fully Remote in India preferred — this is the top preference; Hyderabad, Bangalore, Delhi, Gurugram, Noida, Pune, and other Indian cities are acceptable fallbacks, not the default
 - **Company type preference**: Any, but Product-based companies are the top priority
+- **Company quality bar**: Shubham currently works at New Relic and considers it a genuinely good company (comp, brand, engineering culture) — don't surface or prioritize companies that are a clear step down from that bar (e.g. low-paying service companies, companies with weak engineering reputations) just because a role technically clears the comp filter. When a match is borderline on company quality, flag it explicitly rather than presenting it as equivalent to a priority-tier match.
 - **Seniority level**: Senior — 5 years 5 months of experience (update this figure over time rather than re-deriving it each session)
 - **Salary expectations**: 50 LPA base
 - **Hard filter — only apply to roles where the company's stated/typical package for 5+ years of experience is 50+ LPA.** This is a qualifying filter, not just a ranking preference: when a job posting (or researched company-level comp data for that role/seniority) doesn't support 50+ LPA for 5+ YOE, exclude it from the results/application set rather than just scoring it lower. If comp data is genuinely unavailable for a listing, flag it as "comp unverified — confirm before applying" instead of silently assuming it passes.
 - **Industries to focus on or avoid**: none specified — no restriction
-- **Companies to prioritize**: Google, Salesforce, Apple, PayPal, Nvidia, ServiceNow, Airbnb, Atlassian, LinkedIn, Databricks, Confluent, GitLab, Slack, CrowdStrike, BrowserStack, Okta, Twilio, Uber, Cisco, Meta, Canonical, Elastic, Remote (remote.com), Toggl — weight search/ranking toward these when a match exists, but don't exclude other product companies that pass the comp filter above
+- **Companies to prioritize**: see `companies/job-skill-companies.md` — the single tracker for every target company (priority list, confirmed `REMOTE_INDIA` companies from the `company-india-hiring-check` sweep, and mid-tier India product companies), each with its career/ATS URL, when it was last checked, and the last result found there. Weight search/ranking toward companies in that file when a match exists, but don't exclude other product companies that pass the comp filter above. `companies/companies.md` has the underlying per-company evidence for the `REMOTE_INDIA` verdicts.
 - **Deal-breakers**: none
 - **Visa sponsorship needed**: Yes — when searching abroad roles, prioritize/flag listings with confirmed visa sponsorship
 
@@ -39,36 +40,9 @@ Resume/profile collection is skipped (see above). All of the above preferences �
 
 ### Priority company career sites (check these directly, not just search results)
 
-Web search results for a specific job posting often go stale (req filled/removed) or point to a dead URL while the role has actually moved elsewhere on the same site — this happened with a Salesforce JR347341 link that 404'd on salesforce.com while the req was simply gone from Salesforce's real ATS. When searching or re-verifying a listing for a priority company, check its actual careers/ATS site directly rather than trusting a search engine result alone:
+Web search results for a specific job posting often go stale (req filled/removed) or point to a dead URL while the role has actually moved elsewhere on the same site — this happened with a Salesforce JR347341 link that 404'd on salesforce.com while the req was simply gone from Salesforce's real ATS. When searching or re-verifying a listing for a priority company, check its actual careers/ATS site directly rather than trusting a search engine result alone.
 
-| Company | Careers / ATS site |
-|---|---|
-| Google | https://careers.google.com |
-| Salesforce | https://salesforce.wd12.myworkdayjobs.com/External_Career_Site (Workday — salesforce.com/careers/jobs/... links go stale even for open reqs) |
-| Apple | https://jobs.apple.com |
-| PayPal | https://careers.pypl.com (Workday-backed; verify via this domain, not aggregator mirrors) |
-| Nvidia | https://jobs.nvidia.com |
-| ServiceNow | https://careers.servicenow.com |
-| Airbnb | https://careers.airbnb.com |
-| Atlassian | https://www.atlassian.com/company/careers/all-jobs |
-| LinkedIn | https://careers.linkedin.com |
-| Databricks | https://www.databricks.com/company/careers |
-| Confluent | https://careers.confluent.io (not on Greenhouse — `boards.greenhouse.io/confluent` 404s; also blocks automated fetches with a Vercel bot-protection checkpoint) |
-| GitLab | https://job-boards.greenhouse.io/gitlab (Greenhouse) |
-| Slack | https://slack.com/careers |
-| CrowdStrike | https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers (Workday — not on Greenhouse, `boards.greenhouse.io/crowdstrike` and `crowdstrike.com/en-us/careers/open-positions/` both 404) |
-| BrowserStack | https://www.browserstack.com/careers |
-| Okta | https://www.okta.com/company/careers/job-listing/ (the old `boards.greenhouse.io/okta` now just redirects to Okta's marketing careers page, not a real job board) |
-| Twilio | https://job-boards.greenhouse.io/twilio (Greenhouse — JS-paginated past page 1; India/Engineering roles may be on page 2-3, not reachable via direct URL fetch) |
-| Uber | https://www.uber.com/careers/ (also jobs.uber.com) |
-| Cisco | https://careers.cisco.com |
-| Meta | https://www.metacareers.com |
-| Canonical | https://canonical.com/careers — runs evergreen reqs with no posting date shown anywhere on the site; treat the missing date as "unverifiable, not stale" rather than excluding on freshness. Real backend req found 2026-12-20 (`careers/3142044`, Senior Software Engineer, Backend) but its JD requires "proven technical excellence in Python development" as the core language — a real stack mismatch against Shubham's Java-first profile, flag rather than silently include/exclude. |
-| Elastic | Don't scrape `elastic.co/careers`/`jobs.elastic.co` directly — it's a client-side SPA that returns empty on a plain or JS-rendered fetch. Use the Greenhouse API instead: `https://boards-api.greenhouse.io/v1/boards/elastic/jobs` (323 jobs as of 2026-12-20). Confirmed via this API: zero backend/SWE roles eligible from India — India listings are sales/consulting/solutions-architect only; engineering reqs are EU/US location-locked. |
-| Remote (remote.com) | https://remote.com/careers (fully-remote HR/payroll-tech company). Its ATS is still unidentified — `elastic`/`remote`/`remotecom` Greenhouse slug guesses didn't hit the real board (as of 2026-12-20). Treat as unverifiable until the real ATS endpoint is found, not as "no roles." LinkedIn page for reference only: https://www.linkedin.com/company/remote.com/ |
-| Toggl | Don't scrape `toggl.com/jobs` directly. Use the Workable API instead: `https://apply.workable.com/api/v1/widget/accounts/toggl`. Confirmed via this API as of 2026-12-20: `"jobs":[]` — zero open roles company-wide. LinkedIn page for reference only: https://www.linkedin.com/company/toggl/ |
-
-This list is current as of 2026-10-20 (ATS platforms change over time — if a link above 404s, that's itself useful signal the company migrated systems, not proof no roles exist).
+The full company-by-company list — career/ATS URLs, per-company gotchas (SPA scraping traps, ATS migrations, pagination issues), and a `Last Checked` / `Last Result` column — lives in **`companies/job-skill-companies.md`**, not here. Read it at the start of every `/job-skill search` run, prioritize companies with the oldest `Last Checked` date (or `Never`), and update that file's `Last Checked`/`Last Result` columns for every company touched during the run — including "nothing new found," which is a valid, trackable result. Keeping this list in one file (instead of duplicating it in SKILL.md) is what makes the "last checked" tracking meaningful — don't reintroduce a second copy here.
 
 ## Commands
 
@@ -83,8 +57,8 @@ Display this usage guide and stop. Do NOT proceed to search or apply — just sh
 **4 Commands:**
 
 - `/job-skill help` — You're reading it. Shows all capabilities.
-- `/job-skill search` — Search 12+ job platforms for roles matching your profile. For every match found, it automatically generates an ATS-optimized resume tailored to that specific job + a cover letter. Returns: Job Title, Job ID, Platform, Posting Date, Fitness Score (how well YOUR experience fits this role), Resume (ready to download), Cover Letter (ready to download), and Direct Apply Link — all bundled in a zip.
-- `/job-skill automate` — Set up a nightly automated search that runs while you sleep. Delivers a morning report with matches + ready-to-download resumes and cover letters.
+- `/job-skill search` — Search 12+ job platforms for roles matching your profile. For every match found, it automatically generates an ATS-optimized resume tailored to that specific job + a cover letter, saved under `people/shubham-chouksey/applications/[Company]-[RoleShort]/`. Returns: Job Title, Job ID, Platform, Posting Date, Fitness Score (how well YOUR experience fits this role), Resume status, Cover Letter status, and Direct Apply Link.
+- `/job-skill automate` — Set up a nightly automated search that runs while you sleep. Delivers a morning report with matches + tailored resumes and cover letters already saved to disk.
 - `/job-skill status` — Check the status of your applications. Connects to Gmail to automatically detect rejections, interview invites, and acknowledgments. Falls back to manual tracking if Gmail isn't connected.
 
 **Natural language also works:**
@@ -106,8 +80,8 @@ Naukri, LinkedIn India, Instahyre, Cutshort, Hirist, Indeed India, Foundit (Mons
 5. For EVERY match: writes a tailored cover letter mapping YOUR experience to THAT job's requirements
 6. ATS keyword optimization built into every resume — auto-rewrites until keywords match
 7. Shows you: Job Title, Job ID, Platform, Posting Date, Fitness Score (how well you fit), Resume, Cover Letter, Apply Link
-8. Bundles all resumes + cover letters in a zip organized by company — one click download
-9. Tracks all applications in a spreadsheet with status updates
+8. Saves every resume + cover letter under `people/shubham-chouksey/applications/[Company]-[RoleShort]/` — organized by company, nothing to unzip
+9. Tracks all applications in `people/shubham-chouksey/applications/README.md`, with status updates
 10. Connects to Gmail to auto-detect outcomes (rejections, interview invites, assessment links)
 11. Runs a weekly self-correction review — adjusts strategy based on what's working
 
@@ -163,18 +137,12 @@ Then run the search across ALL platforms:
 | 12 | **WeWorkRemotely** | `site:weworkremotely.com "[skill]"` via WebSearch | Remote roles paying in USD/EUR — best for senior devs. |
 
 **Direct Company Career Pages (Channel 13):**
-Based on the user's preferences, also search career pages of 8-10 target companies directly:
+Check every company in `companies/job-skill-companies.md` directly (see above) — that file is the tracked target list, don't re-derive it here. For broader market coverage beyond that tracker, also try:
 ```
 site:[company].com/careers "[skill]" OR "[role]"
 "[company name]" careers "[skill]" India OR "[city]"
 ```
-
-Good targets by company type:
-- **FAANG/Big Tech**: Google, Microsoft, Amazon, Meta, Apple, Netflix
-- **Product Companies India**: Flipkart, Razorpay, PhonePe, Zerodha, CRED, Groww, Swiggy, Zomato, Ola, Meesho, ShareChat, Dream11
-- **Global MNCs (India offices)**: Adobe, Salesforce, Oracle, SAP, Cisco, VMware, Nvidia, Qualcomm, Intel, Samsung R&D, Goldman Sachs, Morgan Stanley, JP Morgan, Deutsche Bank
-- **Mid-tier Product**: Atlassian, Freshworks, Zoho, Postman, BrowserStack, Hasura, Chargebee
-- **Service (if user wants)**: TCS, Infosys, Wipro, HCL, Tech Mahindra, Cognizant, Capgemini
+against untracked companies in the same categories (e.g. Microsoft, Amazon, Netflix for Big Tech; Ola, Meesho, ShareChat, Dream11 for India product; Adobe, Oracle, SAP, VMware, Qualcomm, Intel, Samsung R&D, Goldman Sachs, Morgan Stanley, JP Morgan, Deutsche Bank for MNCs; TCS, Infosys, Wipro, HCL, Tech Mahindra, Cognizant, Capgemini if the user wants service companies). These are untracked — don't add them to `companies/job-skill-companies.md` unless a check actually finds something worth remembering.
 
 **If user is also looking abroad**, additionally search:
 - Arbeitnow, Relocate.me, Jaabz (visa-sponsorship confirmed platforms)
@@ -183,12 +151,12 @@ Good targets by company type:
 
 #### Result Format (CRITICAL)
 
-**Every search result is a COMPLETE application package.** The search doesn't just find jobs — it finds them, scores them, generates a tailored ATS-optimized resume for each one, writes a cover letter, and bundles everything for download. The user gets results + ready-to-submit materials in one shot.
+**Every search result is a COMPLETE application package.** The search doesn't just find jobs — it finds them, scores them, generates a tailored ATS-optimized resume for each one, and writes a cover letter. The user gets results + ready-to-submit materials in one shot, saved directly under `people/shubham-chouksey/applications/[Company]-[RoleShort]/`.
 
 For each job found, **automatically generate**:
 1. A resume tailored to THAT specific job description (ATS-optimized, keyword-matched)
 2. A cover letter tailored to THAT specific company and role
-3. Both bundled in a zip organized by company
+3. Both saved under that application's directory (see Materials directory structure below) — no zip, no DOCX
 
 Then present results in this table:
 
@@ -221,7 +189,7 @@ Then present results in this table:
   - **Education fit**: Does the user's degree/certifications match requirements? (weight 1x)
   - Show as: "85% Fit" with a brief reason like "(strong skills match, 1yr under YOE requirement)"
   - Thresholds: 80%+ = Strong fit, 60-79% = Moderate fit (worth applying), <60% = Stretch (flag it)
-- **Cover Letter**: "✅ Ready" — a tailored cover letter has been generated and is in the zip
+- **Cover Letter**: "✅ Ready" — a tailored cover letter has been generated and saved as `cover-letter.md`/`cover-letter.pdf` in the application's directory
 - **Resume**: "✅ Ready" — a tailored, ATS-optimized resume has been generated for THIS specific job (ATS keyword optimization is done internally — the resume is already optimized, user doesn't need to see the ATS score)
 - **Apply Link**: Direct link to the job posting / application form. NOT a search results page.
 
@@ -232,16 +200,16 @@ Then present results in this table:
 3. Startup XYZ — Senior Engineer — 55% Fit ⚠️ STRETCH: Needs 6+ years (you have 4). Core skills match but seniority is a gap. Still worth applying if you're interested — resume positioned to emphasize depth over years.
 ```
 
-**Materials zip structure (auto-generated, auto-delivered via SendUserFile):**
+**Materials directory structure (actual deliverable — no zip, no DOCX):**
 ```
-[Name]_Applications_[Date].zip
-├── Google_Bangalore/
-│   ├── [Name]_Resume_Google_SDE2.pdf
-│   └── [Name]_CoverLetter_Google.docx
-├── Razorpay_Bangalore/
-│   ├── [Name]_Resume_Razorpay_Backend.pdf
-│   └── [Name]_CoverLetter_Razorpay.docx
-└── ...
+people/shubham-chouksey/applications/
+├── Google-SDE2/
+│   ├── README.md          (job title, company, Job ID, apply link, Fitness Score)
+│   ├── resume.tex / resume.pdf
+│   ├── cover-letter.md / cover-letter.pdf
+├── Razorpay-Backend/
+│   ├── ...
+└── README.md               (tracker table — see Application Tracking below)
 ```
 
 #### How Resume + Cover Letter Are Generated Per Job
@@ -262,8 +230,8 @@ This repo (`/Users/schouksey/Documents/personal-projects/autoCV`) already has a 
 4. Run ATS keyword check — must score >= 70% (see ATS Keyword Optimization below); if below, revise the tailored `.tex` content and re-score.
 5. Build the PDF: `make PERSON=shubham-chouksey NAME=cv-google-sde2` (substitute the actual filename). This runs `latexmk -pdf` per the Makefile.
 6. **Verify it, don't just trust the build**: if based on `cv.tex`, confirm it's still exactly 1 page (`pdfinfo` or count `pdftoppm -png -r 150` pages); if it overflows, trim per the page-overflow guidance in the repo's `CLAUDE.md` (e.g. the minipage page-break pitfall) rather than shipping a 2-page file from a 1-page template. Spot-check text/ordering with `pdftotext -layout`.
-7. The output PDF (`people/shubham-chouksey/cv-google-sde2.pdf`) is the deliverable — rename/copy it to `[Name]_Resume_[Company]_[RoleShort].pdf` for the zip bundle.
-8. Clean up build artifacts (`make clean` equivalent for that NAME) once the PDF is extracted; the job-specific `.tex`/`.pdf` files are scratch output for this application round, not meant to be committed back to the repo unless the user asks.
+7. The output PDF (`people/shubham-chouksey/cv-google-sde2.pdf`) is the deliverable — move/rename the `.tex`/`.pdf` pair into `people/shubham-chouksey/applications/[Company]-[RoleShort]/` as `resume.tex`/`resume.pdf`.
+8. Clean up build artifacts (`make clean` equivalent for that NAME) at the flat `people/shubham-chouksey/` location once the files are moved; the job-specific files under `applications/` are scratch output for this application round, not meant to be committed back to the repo unless the user asks.
 
 **Cover letter generation (still generated fresh — no existing pipeline for this):**
 1. Mirror 3-5 keywords from the JD
@@ -297,7 +265,7 @@ Check the status of all tracked applications. This command connects to Gmail (if
 
 #### With Gmail Connected:
 
-1. Read the current `job_tracker.xlsx` to get the list of companies the user has applied to
+1. Read the current `people/shubham-chouksey/applications/README.md` to get the list of companies the user has applied to
 2. Use Gmail tools to search for responses:
    ```
    from:(@google.com OR @microsoft.com OR @razorpay.com OR ...) 
@@ -314,7 +282,7 @@ Check the status of all tracked applications. This command connects to Gmail (if
    - **Date**: Email date
    - **Action needed?**: Flag if user needs to respond (schedule interview, complete assessment, etc.)
 
-4. Update `job_tracker.xlsx` with the new statuses
+4. Update `people/shubham-chouksey/applications/README.md`'s Status column with the new statuses
 
 5. Present a summary:
    ```
@@ -337,7 +305,7 @@ Check the status of all tracked applications. This command connects to Gmail (if
 
 #### Without Gmail (Manual Mode):
 
-1. Show all tracked applications from `job_tracker.xlsx`
+1. Show all tracked applications from `people/shubham-chouksey/applications/README.md`
 2. Ask: "Any updates? Just tell me like: 'Google — got interview' or 'Flipkart — rejected'"
 3. Update the tracker based on user's input
 4. Show the same summary format as above
@@ -378,7 +346,7 @@ Set up a nightly automated job search. Walk the user through:
 2. **Frequency**:
    - "How often?" — "Every night", "Weekdays only", "Every other day", "Weekly (Sunday night)"
 
-3. **Convert to UTC cron** and create the scheduled task using `create_trigger`:
+3. **Convert to UTC cron** and create the scheduled task using the `CronCreate` tool (session-only — see the repo's `.claude/skills/job-skill/README.md` for the auto-expiry/cancellation notes):
    - IST = UTC + 5:30
    - 11:00 PM IST = 5:30 PM UTC → `30 17 * * *`
    - 11:30 PM IST = 6:00 PM UTC → `0 18 * * *`
@@ -388,9 +356,8 @@ Set up a nightly automated job search. Walk the user through:
 4. **The scheduled task prompt** must include:
    - The user's full profile and preferences (each firing starts a fresh session)
    - Instructions to run `/job-skill search` in unattended mode
-   - Generate resume + cover letter for top matches
-   - Bundle materials in a zip
-   - Update the application tracker
+   - Generate resume + cover letter for top matches, saved under `people/shubham-chouksey/applications/[Company]-[RoleShort]/`
+   - Update `people/shubham-chouksey/applications/README.md`
    - If Gmail is connected, run `/job-skill status` too
    - Send the morning report
 
@@ -418,7 +385,7 @@ Resumes are produced via the repo's existing LaTeX/Makefile pipeline (see "How R
 - **Australia**: Lead Skills/top bullets with key achievements; `cv-long.tex` base if more than 1 page is acceptable.
 - **Netherlands**: Mention 30% ruling eligibility in a bullet if relevant.
 
-Build with `make PERSON=shubham-chouksey NAME=<job-specific-file>`, verify page count/overflow, then export the PDF. Name the deliverable `[Name]_Resume_[Company]_[RoleShort].pdf`.
+Build with `make PERSON=shubham-chouksey NAME=<job-specific-file>`, verify page count/overflow, then move the `.tex`/`.pdf` pair into `people/shubham-chouksey/applications/[Company]-[RoleShort]/` as `resume.tex`/`resume.pdf`.
 
 ### Human-Written Tone (CRITICAL — applies to every resume and cover letter)
 
@@ -444,43 +411,13 @@ Every resume is automatically ATS-optimized before delivery. This happens behind
 4. **Do NOT show the ATS score to the user.** The resume is already optimized — they just need to download and submit. The Fitness Score in the results table tells them how qualified they are for the role.
 5. **Never lie.** If the user doesn't have a skill, don't add it. Note it as a gap in the Fitness Score explanation.
 
-## Cover Letter
-
-For each application:
-1. Mirror 3-5 keywords from the JD
-2. Opening: Why this specific company (brief web research)
-3. Middle: Map 2-3 of user's achievements to the job requirements
-4. Closing: Enthusiasm + availability (notice period, relocation readiness)
-5. Under 300 words
-6. Save as `[Name]_CoverLetter_[Company].docx`
-
-## Application Materials Bundle
-
-Always zip resume + cover letter per application:
-
-```
-[Name]_Applications_[Date].zip
-├── [Company1]_[City]/
-│   ├── [Name]_Resume_[Company1]_[Role].pdf
-│   └── [Name]_CoverLetter_[Company1].docx
-├── [Company2]_[City]/
-│   ├── ...
-│   └── ...
-```
-
-Send via SendUserFile.
-
 ## Application Tracking
 
-Create or update `job_tracker.xlsx`:
+Same pipeline as "How Resume + Cover Letter Are Generated Per Job" above — every application's materials (`README.md`, `resume.tex`/`resume.pdf`, `cover-letter.md`/`cover-letter.pdf`) live under `people/shubham-chouksey/applications/[Company]-[RoleShort]/`. No zip, no DOCX — the `.pdf` files are the deliverables as-is.
 
-**Auto-filled columns:**
-Date Found | Company | Role | Job ID | Platform | Location | Posted Date | Job URL | Fitness Score | Resume Generated | Cover Letter | Status
+Add/update a row in `people/shubham-chouksey/applications/README.md` for every application, matching its existing columns: `Company | Role | Job ID | Apply Link | Status`.
 
-**Status-tracked columns (auto via Gmail or manual):**
-Date Applied | Response Date | Outcome | Interview Stage | Rejection Reason | Notes | Follow-up Date | Next Action
-
-**Status flow:** Found → Ready to Apply → Applied → Acknowledged → Online Assessment → Interview Round 1 → Interview Round 2 → HR Round → Offer → Rejected → Ghosted (21+ days)
+**Status flow:** Not applied → Applied → Acknowledged → Online Assessment → Interview → Offer → Rejected → Ghosted (21+ days). Use "Materials ready — BLOCKED: <reason>" instead of "Not applied" when a company-specific constraint (e.g. a rate limit) is what's actually blocking submission, per the per-company rate-limit rule above.
 
 ## Weekly Performance Review
 
@@ -526,12 +463,11 @@ Whenever `/job-skill status` (or the nightly pipeline) detects rejections via Gm
 - Score, rank, deduplicate, verify all links
 
 ### Phase 2: Generate Materials
-- For top matches (Fitness >= 60%): generate tailored resume + cover letter per job
+- For top matches (Fitness >= 60%): generate tailored resume + cover letter per job, saved under `people/shubham-chouksey/applications/[Company]-[RoleShort]/`
 - ATS keyword optimization on each resume (internal, not shown to user)
-- Bundle into zip
 
 ### Phase 3: Track & Report
-- Update `job_tracker.xlsx`
+- Update `people/shubham-chouksey/applications/README.md`
 - If Gmail connected, run status check
 - Send morning report:
 
@@ -544,7 +480,7 @@ TOP MATCHES (resume + cover letter ready — just submit):
 1. [Company] — [Role] — Job ID: [ID] — [City]
    Fitness: [X]% Fit | Posted: [date] | Platform: [platform]
    Apply: [URL]
-   Resume: ✅ in zip | Cover Letter: ✅ in zip
+   Resume: ✅ saved | Cover Letter: ✅ saved
    Why: [1-line fitness explanation]
 
 2. ...
@@ -560,8 +496,8 @@ FOLLOW-UP REMINDERS:
 
 WEEKLY STATS: Applied [X] | Responses [Y] | Interviews [Z] | Response rate [%]
 
-MATERIALS: [zip attached]
-TRACKER: [xlsx attached]
+MATERIALS: saved under people/shubham-chouksey/applications/[Company]-[RoleShort]/
+TRACKER: people/shubham-chouksey/applications/README.md
 ```
 
 ### What It Does NOT Do

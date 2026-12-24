@@ -21,6 +21,7 @@ Status of job applications prepared via the `job-skill`. Each row links to the c
 | [ServiceNow (AI Full-Stack)](./ServiceNow-SrSWEAIFullStack/) | Sr Software Engineer (AI Full-Stack Product Engineer) | JB0076474 | [Link](https://jobs.smartrecruiters.com/ServiceNow/744000158209450-sr-software-engineer) | Applied |
 | [ServiceNow (Full Stack)](./ServiceNow-SrSWEFullStack/) | Senior Software Engineer - Full Stack | JB0075822 | [Link](https://jobs.smartrecruiters.com/ServiceNow/744000157729739-senior-software-engineer-full-stack) | Applied |
 | [ServiceNow (JS/Frontend)](./ServiceNow-SrSWEJSFrontend/) | Sr Software Engineer (JS/Frontend-leaning) | JB0076336 | [Link](https://jobs.smartrecruiters.com/ServiceNow/744000157402489-sr-software-engineer) | Applied |
+| [PayPal](./PayPal-SeniorFullStack/) | Senior Software Engineer-FullStack | R0137267 | [Link](https://paypal.eightfold.ai/careers/job/274922097066?domain=paypal.com) | Applied |
 
 **Status values:** Not applied → Applied → Acknowledged → Online Assessment → Interview → Offer → Rejected → Ghosted
 
